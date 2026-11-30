@@ -1,0 +1,503 @@
+/* === App Shell & Feature Switcher === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.navbar {
+  display: flex;
+  background: #1e1e1e;
+  padding: 10px 20px;
+  gap: 10px;
+}
+
+.navbar button {
+  padding: 8px 16px;
+  cursor: pointer;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.navbar button.active {
+  background: #0078d4;
+}
+
+.view.hidden {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* === Feature 1: Hexagonal Tarsia Generator === */
+#feature-1 {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --border: #cbd5e1;
+  padding: 0 16px;
+}
+
+#feature-1 .controls {
+  max-width: 1020px;
+  margin: 20px auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+#feature-1 .title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+#feature-1 .controls h1 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+#feature-1 .controls p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 600px;
+}
+
+#feature-1 .title-input-box {
+  min-width: 280px;
+  flex: 1;
+  max-width: 340px;
+}
+
+#feature-1 .title-input-box input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#feature-1 .input-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+#feature-1 label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+#feature-1 textarea {
+  width: 100%;
+  height: 185px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  resize: vertical;
+}
+
+#feature-1 .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+#feature-1 .select-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+#feature-1 .select-group label {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+#feature-1 select {
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+
+#feature-1 button,
+#feature-1 .file-label {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+#feature-1 button.secondary,
+#feature-1 .file-label {
+  background: #334155;
+}
+
+#feature-1 button:hover,
+#feature-1 .file-label:hover {
+  opacity: 0.92;
+}
+
+#feature-1 input[type="file"] {
+  display: none;
+}
+
+#feature-1 .stats {
+  width: 100%;
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+  padding-top: 4px;
+}
+
+/* Printable Sheet Layout */
+#feature-1 .sheets-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+#feature-1 .sheet {
+  width: 8.5in;
+  height: 11in;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  padding: 0.35in 0.4in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  break-after: page;
+}
+
+#feature-1 .sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+#feature-1 .sheet-header {
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+#feature-1 .sheet-header h2 {
+  margin: 0;
+  font-size: 13.5pt;
+}
+
+#feature-1 .sheet-header span {
+  font-size: 9pt;
+  color: #475569;
+}
+
+#feature-1 .master-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#feature-1 .student-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  place-items: center;
+  gap: 8px;
+}
+
+#feature-1 svg {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #feature-1 {
+    padding: 0;
+  }
+
+  #feature-1 .sheets-container {
+    gap: 0;
+    padding: 0;
+  }
+
+  #feature-1 .sheet {
+    border: none;
+    box-shadow: none;
+    margin: 0;
+  }
+}
+/* === Feature 2: Google Sheets to Colon CSV Converter === */
+#feature-2 {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #59636e;
+  --primary: #188038;
+  --primary-hover: #13692e;
+  --secondary-bg: #eef2f6;
+  --secondary-hover: #e1e7ee;
+  --focus-ring: rgba(24, 128, 56, 0.25);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+#feature-2 .container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+#feature-2 .header {
+  margin-bottom: 1.5rem;
+}
+
+#feature-2 .header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+#feature-2 .header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+#feature-2 .header code {
+  background: var(--secondary-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+#feature-2 .editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  #feature-2 .editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#feature-2 .panel {
+  display: flex;
+  flex-direction: column;
+}
+
+#feature-2 .panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+#feature-2 .panel-header label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#feature-2 .badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--secondary-bg);
+  color: var(--muted);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+#feature-2 textarea {
+  width: 100%;
+  height: 300px;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  resize: vertical;
+  color: var(--text);
+  background: var(--surface);
+}
+
+#feature-2 textarea[readonly] {
+  background-color: #fafbfc;
+}
+
+#feature-2 textarea:focus,
+#feature-2 input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+#feature-2 .controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+#feature-2 .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+#feature-2 .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+#feature-2 .checkbox-label input {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+#feature-2 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#feature-2 .filename-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+#feature-2 .filename-group input {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  width: 170px;
+}
+
+#feature-2 .btn {
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+#feature-2 .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#feature-2 .btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+#feature-2 .btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+#feature-2 .btn-secondary {
+  background: var(--secondary-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+#feature-2 .btn-secondary:hover:not(:disabled) {
+  background: var(--secondary-hover);
+}
+
+#feature-2 .btn-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#feature-2 .btn-link:hover {
+  color: var(--text);
+}

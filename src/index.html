@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexagonal Mind Map Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar no-print">
+    <button id="btn-feat1" class="active">Hexagonal Tarsia Generator</button>
+    <button id="btn-feat2">Sheets to Colon CSV</button>
+  </nav>
+
+  <!-- Feature 1: AP Bio Hexagonal Tarsia Generator -->
+  <main id="feature-1" class="view active">
+    <div class="controls no-print">
+      <div class="title-row">
+        <div>
+          <h1>AP Biology Hexagonal Tarsia Puzzle Generator</h1>
+          <p>Paste <strong>Term, Definition</strong> pairs (supports comma, tab from Quizlet/Sheets, <code>|</code>, or <code>:</code>). Extra pairs beyond the grid's seam count automatically overflow into perimeter distractors.</p>
+        </div>
+        <div class="title-input-box">
+          <label for="puzzleTitleInput">Worksheet / Puzzle Title</label>
+          <input type="text" id="puzzleTitleInput" value="AP Biology Hexagonal Tarsia" placeholder="e.g., AP Bio Unit 3: Cellular Energetics" />
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div>
+          <label for="pairsInput">Flashcard Pairs (Term | Definition)</label>
+          <textarea id="pairsInput">Mitochondria | Site of oxidative phosphorylation & ATP synthesis
+Rubisco | Enzyme that fixes CO2 in the Calvin cycle
+Ribosome | Translates mRNA codons into polypeptide chains
+Golgi Apparatus | Modifies, sorts, and packages proteins for secretion
+Lysosome | Contains hydrolytic enzymes for intracellular digestion
+Chloroplast | Site of light-dependent reactions & carbon fixation
+DNA Polymerase III | Synthesizes new DNA strand in 5' to 3' direction
+Helicase | Unwinds parental DNA double helix at replication fork
+RNA Polymerase | Transcribes DNA template into complementary mRNA
+Spliceosome | Removes introns and joins exons in pre-mRNA
+ATP Synthase | Uses proton-motive force to phosphorylate ADP
+Allosteric Site | Regulatory binding site distinct from active site
+Crossing Over | Exchange of genetic material between non-sister chromatids
+Operon | Cluster of prokaryotic genes under one promoter</textarea>
+        </div>
+        <div>
+          <label for="distractorsInput">Extra Perimeter Distractors (1 per line)</label>
+          <textarea id="distractorsInput">Okazaki fragments
+Endosymbiotic theory
+Chemiosmosis
+Apoptosis
+Plasmodesmata
+Peroxisome
+Epigenetic methylation
+Quorum sensing
+Competitive inhibition
+NADPH oxidation
+Telomerase
+Ligase
+Centromere
+Thylakoid lumen
+Cristae folds
+cAMP second messenger
+Hardy-Weinberg equilibrium
+Bottleneck effect
+Sympatric speciation
+Trophic cascade</textarea>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="select-group">
+          <label for="gridSizeSelect">Grid:</label>
+          <select id="gridSizeSelect">
+            <option value="7">7 Hexagons (12 seams)</option>
+            <option value="19">19 Hexagons (42 seams)</option>
+            <option value="37">37 Hexagons (90 seams)</option>
+            <option value="61" selected>61 Hexagons (156 seams)</option>
+            <option value="91">91 Hexagons (240 seams)</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="difficultySelect">Perimeter:</label>
+          <select id="difficultySelect">
+            <option value="hard" selected>Hard (Distractors)</option>
+            <option value="standard">Standard (Blank Edges)</option>
+          </select>
+        </div>
+
+        <button id="generateBtn" type="button">Generate &amp; Shuffle</button>
+        <label class="file-label" for="csvFile">Import CSV</label>
+        <input type="file" id="csvFile" accept=".csv,.txt" />
+        <button id="exportCsvBtn" class="secondary" type="button">Export CSV</button>
+        <button id="printBtn" class="secondary" type="button">Print / Save PDF</button>
+        <span class="stats" id="statsLabel"></span>
+      </div>
+    </div>
+
+    <div class="sheets-container" id="sheetsContainer"></div>
+  </main>
+
+  <!-- Feature 2: Google Sheets to Colon CSV Converter -->
+  <main id="feature-2" class="view hidden">
+    <div class="container">
+      <header class="header">
+        <h1>Google Sheets to Colon CSV</h1>
+        <p>Copy cell pairs directly from Google Sheets and paste them below to convert tabs into <code>:</code> separators.</p>
+      </header>
+
+      <section class="editor-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <label for="sheetsInput">1. Paste Google Sheets Cells</label>
+            <button type="button" id="clearBtn" class="btn-link">Clear</button>
+          </div>
+          <textarea
+            id="sheetsInput"
+            placeholder="Paste copied Google Sheets cells here...&#10;&#10;Example:&#10;username&#9;alex_99&#10;role&#9;editor&#10;region&#9;us-east"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <label for="csvOutput">2. Colon-Separated CSV Preview</label>
+            <span id="rowCount" class="badge">0 rows</span>
+          </div>
+          <textarea
+            id="csvOutput"
+            readonly
+            placeholder="Converted output will appear here automatically..."
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="trimCells" checked />
+            Trim cell whitespace
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="skipEmpty" checked />
+            Skip empty rows
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="stripInternalColons" checked />
+            Remove colons inside cells (for Quizlet/Anki)
+          </label>
+        </div>
+
+        <div class="actions">
+          <div class="filename-group">
+            <label for="fileName">Filename:</label>
+            <input type="text" id="fileName" value="sheets_pairs.csv" />
+          </div>
+          <button type="button" id="copyBtn" class="btn btn-secondary" disabled>Copy Output</button>
+          <button type="button" id="downloadBtn" class="btn btn-primary" disabled>Download .CSV</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
