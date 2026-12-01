@@ -56,6 +56,7 @@ Use the top navigation bar to switch instantaneously between the two built-in to
 * **Electron** — Cross-platform desktop shell & native PDF rendering
 * **Vanilla HTML / CSS / JavaScript** — Zero-framework SVG puzzle engine & TSV parser
 * **GitHub Actions** — Automated cloud builds for Windows & macOS
+* **AI HELP** - Original scripts for both features were built in C++. After I converted to python and tkinter, gemini converted them to HTML stack. Gemini also formatted this README
 
 ---
 
