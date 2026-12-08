@@ -26,7 +26,13 @@ No coding tools or installation wizards required. Grab the latest standalone bui
   Double-click the downloaded `.exe` file—it runs immediately as a portable app. If Windows SmartScreen displays *"Windows protected your PC"*, click **More info** → **Run anyway**.
 * **On macOS:**
   1. Double-click the downloaded `.dmg` file and drag **HexagonalMindMapGenerator** into your **Applications** folder.
-  2. Because this open-source build is not signed with an Apple Developer certificate, macOS may show a warning on first launch. **Control-click (or right-click)** the app in Applications and select **Open** → **Open**. *(You only need to do this once.)*
+  2. Because this open-source build is not signed with an Apple Developer certificate, macOS may show a warning on first launch. **Control-click (or right-click)** the app in
+  **IF DOWNLOAD DOES NOT MAKE DMG OR EXE** 
+  1. Press code on repository main page
+  2. Download zip
+  3. Open file and go to src folder
+  4. Double-click the html file
+Applications and select **Open** → **Open**. *(You only need to do this once.)*
 
 ---
 
